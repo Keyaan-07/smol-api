@@ -1,15 +1,20 @@
 package main
 import (
-	"net/http"
 	"fmt"
 	"time"
+	"net/http"
+	// "log"
 )
 
-func echoTime() {
-	fmt.Println(time.Time())
+func echoTime(http.ResponseWriter, *http.Request) {
+	fmt.Println(time.Now())
 }
 
+
 func main(){
-	fmt.Printf("hi lol")
-	http.ServeContent()
+	http.HandleFunc("/", echoTime)
+
+	fmt.Println("starting server")
+
+	http.ListenAndServe(":8080", nil)
 }
