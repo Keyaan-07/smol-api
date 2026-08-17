@@ -24,9 +24,30 @@ func echoTime( K http.ResponseWriter, L *http.Request) {
 	
 }
 
+type pathResponse struct {
+	EchoPathResponse string `json:"current_path"`
+}
+
+func echoPath( K http.ResponseWriter, L *http.Request) {
+	K.Header().Set("content-type", "application/json")
+	var currentPath = L.URL.Path
+	
+	var cleanPath = currentPath[1:]
+	
+	fmt.Println(cleanPath)
+
+	var response = pathResponse{
+		EchoPathResponse: cleanPath,
+	}
+
+	json.NewEncoder(K).Encode(response)
+
+}
+
 
 func main(){
 	http.HandleFunc("/time", echoTime)
+	http.HandleFunc("/", echoPath)
 
 	fmt.Println("starting server")
 
