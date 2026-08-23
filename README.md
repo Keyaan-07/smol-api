@@ -4,6 +4,8 @@ A small, lightweight API written in go lang just for the purposes of learning a 
 
 Note: This API is a small silly project and has no real-world usage. 
 
+Click [here](http://keyaan.hackclub.app) for the demo
+
 ## Features
 `/time`: returns the current server time, along with GMT offset and the server time zone.  
 `/shout?word=hi`: capitalises the input word and adds exclamation marks at the end of the string  
