@@ -76,5 +76,5 @@ func main(){
 
 	fmt.Println("starting server")
 
-	http.ListenAndServe(":8080", nil)
+	http.ListenAndServe(":80", nil) // changed to port 80 cuz i'm hosting on nest
 }
